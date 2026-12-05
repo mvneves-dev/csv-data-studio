@@ -1,5 +1,7 @@
 # CSV Data Studio
 
+> **Aplicação online:** [https://mvneves-dev.github.io/csv-data-studio/](https://mvneves-dev.github.io/csv-data-studio/)
+
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white) ![Recharts](https://img.shields.io/badge/Recharts-2.15-22A699) ![Lucide](https://img.shields.io/badge/Lucide_React-0.468-F56565)
 
 **CSV Data Studio** é um workspace local-first para investigar, limpar e converter dados tabulares sem depender de backend. Importe CSV/JSON, entenda a qualidade dos campos, aplique transformações reversíveis e exporte o resultado em formatos prontos para outras etapas do trabalho.
