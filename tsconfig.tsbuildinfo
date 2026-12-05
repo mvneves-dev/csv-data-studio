@@ -1,0 +1,1 @@
+{"root":["./src/lucide.d.ts","./src/main.tsx","./src/vite-env.d.ts","./src/components/chartpanel.tsx","./src/lib/csv.ts","./src/lib/demos.ts","./src/lib/export.ts","./src/lib/profile.ts","./src/lib/transform.ts","./src/lib/types.ts","./src/telas/app.tsx"],"version":"5.6.3"}

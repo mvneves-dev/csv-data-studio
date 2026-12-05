@@ -1,0 +1,12 @@
+import { Cell, Dataset } from './types';
+export function parseDelimited(text:string):Dataset {
+ const source=text.replace(/^\uFEFF/,''); let comma=0,semi=0,quoted=false;
+ for(let i=0;i<source.length;i++){const c=source[i];if(c==='"'){if(quoted&&source[i+1]==='"')i++;else quoted=!quoted;}else if(!quoted&&c==='\n')break;else if(!quoted&&c===',')comma++;else if(!quoted&&c===';')semi++;}
+ const delimiter=semi>comma?';':',';const records:string[][]=[];let row:string[]=[],field='',inside=false;
+ for(let i=0;i<source.length;i++){const c=source[i];if(c==='"'){if(inside&&source[i+1]==='"'){field+='"';i++;}else inside=!inside;}else if(!inside&&c===delimiter){row.push(field);field='';}else if(!inside&&(c==='\n'||c==='\r')){if(c==='\r'&&source[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()!==''))records.push(row);row=[];field='';}else field+=c;}
+ row.push(field);if(row.some(v=>v.trim()!==''))records.push(row);if(!records.length)throw new Error('O arquivo está vazio.');
+ const columns=records[0].map((v,i)=>v.trim()||`coluna_${i+1}`);if(new Set(columns.map(x=>x.toLowerCase())).size!==columns.length)throw new Error('O cabeçalho contém nomes de colunas repetidos.');
+ const rows=records.slice(1).map((r,ri)=>{if(r.length>columns.length)throw new Error(`A linha ${ri+2} tem mais campos que o cabeçalho.`);return columns.map((_,i):Cell=>{const value=(r[i]??'').trim();return value===''?null:value;});});return {name:'Dataset importado',columns,rows};
+}
+export function parseJson(text:string):Dataset {const parsed:unknown=JSON.parse(text);if(!Array.isArray(parsed))throw new Error('JSON deve conter uma lista de objetos.');if(parsed.length===0)throw new Error('O JSON não contém registros.');if(!parsed.every(x=>x!==null&&typeof x==='object'&&!Array.isArray(x)))throw new Error('Todos os itens JSON devem ser objetos.');const columns=Array.from(new Set(parsed.flatMap(x=>Object.keys(x as object))));if(!columns.length)throw new Error('Não foram encontradas propriedades nos objetos.');const rows=(parsed as Record<string,unknown>[]).map(record=>columns.map(k=>{const value=record[k];return value===null||value===undefined||value===''?null:typeof value==='string'||typeof value==='number'||typeof value==='boolean'?value:JSON.stringify(value)}));return {name:'Dataset importado',columns,rows};}
+export function parseFile(name:string,text:string):Dataset {return name.toLowerCase().endsWith('.json')?parseJson(text):parseDelimited(text);}
